@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online House Plan Shop | Acespace Architectural Consulting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">ACESPACE <span>ARCHITECTURAL</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html" class="">Home</a></li>
+        <li><a href="shop.html" class="active">Online Plan Shop</a></li>
+        <li><a href="services.html" class="">Services & Consultation</a></li>
+        <li><a href="team.html" class="">Our Team</a></li>
+        <li><a href="projects.html" class="">Projects Profile</a></li>
+        <li><a href="contact.html" class="">Contacts</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="container">
+  <div class="section-title">
+    <h2>Online Architectural Plan Shop</h2>
+    <p>Purchase ready-to-submit, NBR-compliant house plans and construction drawing packages online</p>
+  </div>
+
+  <div class="cart-banner">
+    <div>
+      <strong>Selected Plans Cart:</strong> <span id="cart-count">0</span> item(s) |
+      <strong>Total:</strong> R <span id="cart-total">0</span>
+    </div>
+    <div>
+      <button class="btn" onclick="openCheckout()">Proceed to Order &amp; EFT Details</button>
+      <button class="btn" style="background:#e2e8f0; margin-left:0.5rem;" onclick="clearCart()">Clear</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="badge">Residential • 3 Bedroom</span>
+      <h3>Modern 3-Bedroom Family Home (198 m²)</h3>
+      <p>Includes Site Development Plan, Floor Plans, Elevations, Sections, Electrical &amp; Drainage Layouts, and Fenestration Calculations.</p>
+      <div class="price">R 6,500</div>
+      <button class="btn" onclick="addToCart('Modern 3-Bedroom Family Home (198 m²)', 6500)">Add Plan to Cart</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">Luxury • 4 Bedroom</span>
+      <h3>Contemporary Double-Storey Villa (340 m²)</h3>
+      <p>Full council submission &amp; working drawings, roof truss layout, door/window schedules, pool detail, and SANS 10400-XA energy compliance.</p>
+      <div class="price">R 11,800</div>
+      <button class="btn" onclick="addToCart('Contemporary Double-Storey Villa (340 m²)', 11800)">Add Plan to Cart</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">Investment • Multi-Unit</span>
+      <h3>16-Unit Student / Rental Accommodation Block</h3>
+      <p>Ideal for university student housing or rental estates. Includes fire plan layout, sewer reticulation, and detailed finishes schedule.</p>
+      <div class="price">R 18,500</div>
+      <button class="btn" onclick="addToCart('16-Unit Rental Accommodation Block', 18500)">Add Plan to Cart</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">Starter • 2 Bedroom</span>
+      <h3>Compact 2-Bedroom Starter House (95 m²)</h3>
+      <p>Cost-effective masonry design with complete municipal submission set, plumbing layout, and septic/French drain details.</p>
+      <div class="price">R 3,800</div>
+      <button class="btn" onclick="addToCart('Compact 2-Bedroom Starter House (95 m²)', 3800)">Add Plan to Cart</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">Commercial</span>
+      <h3>Retail &amp; Office Complex Shell Plan (450 m²)</h3>
+      <p>Complete architectural &amp; civil layout for neighborhood shopping complexes, parking bays, and stormwater management.</p>
+      <div class="price">R 22,000</div>
+      <button class="btn" onclick="addToCart('Retail & Office Complex Shell Plan (450 m²)', 22000)">Add Plan to Cart</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">Custom Service</span>
+      <h3>Custom Plan Modification / As-Built Redraw</h3>
+      <p>Need custom changes to a plan or existing building measured and translated to AutoCAD? Order a tailored CAD package.</p>
+      <div class="price">R 4,500</div>
+      <button class="btn" onclick="addToCart('Custom Plan Modification / CAD Redraw', 4500)">Add Plan to Cart</button>
+    </div>
+  </div>
+
+  <div id="checkout-section" class="form-box" style="margin-top: 3rem; display: none;">
+    <h3>Complete Your Plan Purchase</h3>
+    <p style="margin-bottom: 1rem; color: var(--text-muted);">Submit your order below and make EFT payment using the official company banking details to receive your digital CAD/PDF plan pack via email.</p>
+    <div style="background:#f1f5f9; padding:1rem; border-radius:6px; margin-bottom:1.25rem; font-size:0.95rem;">
+      <strong>Official Banking Details:</strong><br>
+      Account Name: Acespace Property (Pty) Ltd<br>
+      Bank: First National Bank (FNB) | Branch: 794 Nelspruit Pinnacle<br>
+      Account No: 62548755258
+    </div>
+    <form onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label>Selected Plans</label>
+        <textarea id="order-items" rows="3" readonly></textarea>
+      </div>
+      <div class="form-group">
+        <label>Full Name / Company Name</label>
+        <input type="text" id="buyer-name" required placeholder="e.g. Mr. S. Nkosi">
+      </div>
+      <div class="form-group">
+        <label>Email Address (for PDF &amp; CAD delivery)</label>
+        <input type="email" id="buyer-email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp Number</label>
+        <input type="tel" id="buyer-phone" required placeholder="+27 84 000 0000">
+      </div>
+      <button type="submit" class="btn">Confirm Order &amp; Send via Email</button>
+    </form>
+    <div id="order-alert" class="alert">Order prepared! Please attach your proof of payment to kweyama@live.com for immediate plan dispatch.</div>
+  </div>
+</section>
+
+<script>
+  let cart = [];
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartUI();
+  }
+  function clearCart() {
+    cart = [];
+    updateCartUI();
+    document.getElementById('checkout-section').style.display = 'none';
+  }
+  function updateCartUI() {
+    document.getElementById('cart-count').textContent = cart.length;
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('cart-total').textContent = total.toLocaleString();
+  }
+  function openCheckout() {
+    if (cart.length === 0) {
+      alert('Please add at least one architectural plan to your cart first.');
+      return;
+    }
+    const summary = cart.map((i, idx) => `${idx + 1}. ${i.name} - R ${i.price.toLocaleString()}`).join('\n');
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('order-items').value = summary + `\n\nTotal Payable: R ${total.toLocaleString()}`;
+    document.getElementById('checkout-section').style.display = 'block';
+    document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+  }
+  function submitOrder(e) {
+    e.preventDefault();
+    const name = document.getElementById('buyer-name').value;
+    const email = document.getElementById('buyer-email').value;
+    const phone = document.getElementById('buyer-phone').value;
+    const items = document.getElementById('order-items').value;
+    const subject = encodeURIComponent('Online Plan Order - ' + name);
+    const body = encodeURIComponent(`Client: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nOrder Details:\n${items}`);
+    document.getElementById('order-alert').style.display = 'block';
+    window.location.href = `mailto:kweyama@live.com?subject=${subject}&body=${body}`;
+  }
+</script>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Acespace Property (Pty) Ltd</h3>
+      <p>Trading as Acespace Architectural Consulting. Taking your vision from dark to light since 2005.</p>
+    </div>
+    <div>
+      <h4>Registrations</h4>
+      <p>Reg No: 2014/227910/07<br>VAT No: 4890274964<br>NHBRC: 1-232145041<br>CIDB CRS: 10073406 (1GB)<br>CSD: MAAA0011930</p>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <p>Tel: (+27 87) 510 3737<br>Cell: (+27 84) 336 6360<br>Email: kweyama@live.com<br>P.O. Box 3944, Nelspruit, 1200</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Acespace Property (Pty) Ltd | Kweyama Group of Companies. All Rights Reserved.
+  </div>
+</footer>
+</body>
+</html>

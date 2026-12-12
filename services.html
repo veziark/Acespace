@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services &amp; Consultation | Acespace Architectural Consulting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">ACESPACE <span>ARCHITECTURAL</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html" class="">Home</a></li>
+        <li><a href="shop.html" class="">Online Plan Shop</a></li>
+        <li><a href="services.html" class="active">Services & Consultation</a></li>
+        <li><a href="team.html" class="">Our Team</a></li>
+        <li><a href="projects.html" class="">Projects Profile</a></li>
+        <li><a href="contact.html" class="">Contacts</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="container">
+  <div class="section-title">
+    <h2>Our Comprehensive Services</h2>
+    <p>End-to-end architectural, engineering, urban planning, and construction solutions</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Architecture</h3>
+      <p>Project brief assessment, feasibility studies, HOA &amp; municipal planning guidelines, site analysis, 3D PowerPoint presentations, council submission plans, full working drawings, JBCC certificates, and occupational certificates.</p>
+    </div>
+    <div class="card">
+      <h3>2. Construction &amp; Renovations</h3>
+      <p>NHBRC &amp; CIDB Grade 1GB registered builders executing residential and commercial builds in full compliance with National Building Regulations (NBR) and strict project timelines.</p>
+    </div>
+    <div class="card">
+      <h3>3. Civil &amp; Plumbing</h3>
+      <p>Efficient water reticulation, hot water storage design, sewer and stormwater drainage systems using SABS-approved materials and compliant plumbers.</p>
+    </div>
+    <div class="card">
+      <h3>4. Electrical &amp; Mechanical</h3>
+      <p>Implementation of detailed electrical layouts using SABS-approved products for domestic, commercial, industrial, and telecommunications clients.</p>
+    </div>
+    <div class="card">
+      <h3>5. Interior &amp; Décor</h3>
+      <p>One-stop residential and office interior design covering space optimization, sustainable material selection, regulatory compliance, and budget management.</p>
+    </div>
+    <div class="card">
+      <h3>6. Urban Planning &amp; Landscaping</h3>
+      <p>Township development, Permission to Occupy (PTO), rezoning, subdivisions, building line relaxations, road/stormwater design, and commercial landscaping.</p>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top: 4rem;">
+    <h2>Request an Architectural Consultation</h2>
+    <p>Tell us about your project brief, site location, and timeline</p>
+  </div>
+
+  <div class="form-box">
+    <form onsubmit="submitConsultation(event)">
+      <div class="form-group">
+        <label for="c-name">Full Name *</label>
+        <input type="text" id="c-name" required placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label for="c-email">Email Address *</label>
+        <input type="email" id="c-email" required placeholder="Enter your email address">
+      </div>
+      <div class="form-group">
+        <label for="c-phone">Phone / Cell Number *</label>
+        <input type="tel" id="c-phone" required placeholder="+27 84 000 0000">
+      </div>
+      <div class="form-group">
+        <label for="c-service">Service Required *</label>
+        <select id="c-service" required>
+          <option value="Architectural Design & Submission Drawings">Architectural Design &amp; Submission Drawings</option>
+          <option value="Construction & Renovations (NHBRC / CIDB)">Construction &amp; Renovations (NHBRC / CIDB)</option>
+          <option value="Urban Planning, Rezoning & Subdivisions">Urban Planning, Rezoning &amp; Subdivisions</option>
+          <option value="Civil, Plumbing & Electrical Reticulation">Civil, Plumbing &amp; Electrical Reticulation</option>
+          <option value="Interior Design & Landscaping">Interior Design &amp; Landscaping</option>
+          <option value="Project Management & Site Inspection">Project Management &amp; Site Inspection</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="c-location">Project Location / Stand Details</label>
+        <input type="text" id="c-location" placeholder="e.g. Nelspruit, Mpumalanga">
+      </div>
+      <div class="form-group">
+        <label for="c-budget">Estimated Project Budget</label>
+        <select id="c-budget">
+          <option value="Under R 500,000">Under R 500,000</option>
+          <option value="R 500,000 - R 1.5 Million">R 500,000 – R 1.5 Million</option>
+          <option value="R 1.5 Million - R 5 Million">R 1.5 Million – R 5 Million</option>
+          <option value="Over R 5 Million">Over R 5 Million</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="c-notes">Project Brief &amp; Requirements *</label>
+        <textarea id="c-notes" rows="4" required placeholder="Describe your building plans, stand size, or consultation needs..."></textarea>
+      </div>
+      <button type="submit" class="btn">Submit Consultation Request</button>
+    </form>
+    <div id="consult-alert" class="alert">Thank you! Your consultation request has been prepared and addressed to Mr. N.A. Kweyama (kweyama@live.com).</div>
+  </div>
+</section>
+
+<script>
+  function submitConsultation(e) {
+    e.preventDefault();
+    const name = document.getElementById('c-name').value;
+    const email = document.getElementById('c-email').value;
+    const phone = document.getElementById('c-phone').value;
+    const service = document.getElementById('c-service').value;
+    const location = document.getElementById('c-location').value;
+    const budget = document.getElementById('c-budget').value;
+    const notes = document.getElementById('c-notes').value;
+
+    const subject = encodeURIComponent(`Consultation Request: ${service} - ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\nLocation: ${location}\nBudget: ${budget}\n\nProject Brief:\n${notes}`
+    );
+    document.getElementById('consult-alert').style.display = 'block';
+    window.location.href = `mailto:kweyama@live.com?subject=${subject}&body=${body}`;
+  }
+</script>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Acespace Property (Pty) Ltd</h3>
+      <p>Trading as Acespace Architectural Consulting. Taking your vision from dark to light since 2005.</p>
+    </div>
+    <div>
+      <h4>Registrations</h4>
+      <p>Reg No: 2014/227910/07<br>VAT No: 4890274964<br>NHBRC: 1-232145041<br>CIDB CRS: 10073406 (1GB)<br>CSD: MAAA0011930</p>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <p>Tel: (+27 87) 510 3737<br>Cell: (+27 84) 336 6360<br>Email: kweyama@live.com<br>P.O. Box 3944, Nelspruit, 1200</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Acespace Property (Pty) Ltd | Kweyama Group of Companies. All Rights Reserved.
+  </div>
+</footer>
+</body>
+</html>
